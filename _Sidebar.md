@@ -1,3 +1,1 @@
-SFS
-
-SFS (multidimensional)
+[[SFS (& multi SFS) | SFS]]
