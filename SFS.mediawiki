@@ -1,7 +1,4 @@
-[[TOC]]
-# New Version
-
-
+=New Version=
 The process of estimating the SFS and multidimensional has improved a lot in the newest 'newsaf' branch.
 
 Assuming you have a bam/cram file list in the file 'file.list' and you have your ancestral state in ancestral.fasta, the the process is
@@ -32,7 +29,7 @@ Assuming you have a bam/cram file list in the file 'file.list' and you have your
 ##NB the program will find the intersect internally. No need for multiple runs with angsd main program.
 </pre>
 
-# Old wiki page below
+=Old wiki page below=
 This method will estimate the site frequency spectrum, the method is described in [[Nielsen2012]]. The theory behind the model is briefly described [[realSFSmethod|here]]
 
 This is a 2 step procedure first generate a ".saf" file (site allele frequency likelihood), followed by an optimization of the .saf file which will estimate the Site frequency spectrum (SFS).
@@ -53,7 +50,7 @@ but the 'Incorporating deviations from Hardy-Weinberg Equilibrium (HWE)' section
 [.saf file{bg:blue}]->optimize('realSFS')[.saf.ml file{bg:red}]
  </classdiagram>
 
-# Brief Overview
+=Brief Overview=
 <pre>
 ./angsd -doSaf 
 	-> angsd version: 0.569	 build(Dec 17 2013 12:40:00)
@@ -81,7 +78,7 @@ nChr is the number of chromosomes. (twice the number of diploid invididuals)
 </pre>
 See more here: [[realSFS]]
 
-# Options
+=Options=
 ;-doSaf 1: Calculate the Site allele frequency likelihood based on individual genotype likelihoods assuming HWE
 
 ;-doSaf 2:(version above 0.503) Calculate per site posterior probabilities of the  site allele frequencies based on individual genotype likelihoods while taking into account individual inbreeding coefficients. This is implemented by Filipe G. Vieira.  You need to supply a file containing all the inbreeding coefficients. -indF. Consider if you want to either get the MAP estimate by using all sites, or get the standardized values by conditioning on the called snpsites. See bottom of this page for examples.
