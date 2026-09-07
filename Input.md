@@ -1,34 +1,42 @@
 ANGSD currently supports various input formats
 
 
-
-<classdiagram type="dir:LR">
-[sequence data|BAM;CRAM;mpileup{bg:orange}]-[genotype;likelihoods|VCF;GLF;beagle{bg:orange}]
-[genotype;likelihoods|VCF;GLF;beagle{bg:orange}]-[genotype;probability|beagle{bg:orange}]
-</classdiagram>
+```mermaid
+flowchart LR
+    n1["sequence data<br/>BAM<br/>CRAM<br/>mpileup"]
+    n2["genotype<br/>likelihoods<br/>VCF<br/>GLF<br/>beagle"]
+    n3["genotype<br/>probability<br/>beagle"]
+    n1 --- n2
+    n2 --- n3
+    style n1 fill:#ffe0b2,stroke:#e65100
+    style n2 fill:#ffe0b2,stroke:#e65100
+    style n3 fill:#ffe0b2,stroke:#e65100
+```
 
 Below is a short description of those we believe is of most use. Note that CRAM files are used interchangeably as BAM files. So use -bam for supplying both a CRAM list or BAM list or both.
 
 
-=Sequence data (BAM/CRAM/mpileup)=
-==BAM/CRAM==
+# Sequence data (BAM/CRAM/mpileup)
+## BAM/CRAM
 
-ANGSD accepts BAM/CRAM files for mapped sequences and both are handled using the same -bam option. For information on the file specification and file creation see the samtools website [http://samtools.sourceforge.net/]. These are required do be sorted according to reference. To see the options for BAM/CRAM use the command:
+ANGSD accepts BAM/CRAM files for mapped sequences and both are handled using the same -bam option. For information on the file specification and file creation see the samtools website http://samtools.sourceforge.net/. These are required do be sorted according to reference. To see the options for BAM/CRAM use the command:
 
-<div class="toccolours mw-collapsible mw-collapsed">
-./angsd -bam
-<pre class="mw-collapsible-content">
+
+<details>
+<summary>./angsd -bam</summary>
+
+```
 	-> angsd version: 0.910-14-g5e2711f (htslib: 1.2.1-252-ga2656aa) build(Dec  4 2015 10:40:24)
 	-> Analysis helpbox/synopsis information:
-	-> Command: 
-./angsd -bam 
+	-> Command:
+./angsd -bam
 	-> angsd version: 0.910-14-g5e2711f (htslib: 1.2.1-252-ga2656aa) build(Dec  4 2015 10:40:28)
 	-> Fri Dec  4 10:43:27 2015
 ---------------
 parseArgs_bambi.cpp: bam reader:
 	-r		(null)	Supply a single region in commandline (see examples below)
 	-rf		(null)	Supply multiple regions in a file (see examples below)
-	-remove_bads	1	Discard 'bad' reads, (flag >=256) 
+	-remove_bads	1	Discard 'bad' reads, (flag >=256)
 	-uniqueOnly	0	Discards reads that doesn't map uniquely
 	-show		0	Mimic 'samtools mpileup' also supply -ref fasta for printing reference column
 	-minMapQ	0	Discard reads with mapping quality below
@@ -51,87 +59,92 @@ Examples for region specification:
 		chr:start-stop	Use region from start to stop from chromosome: chr
 		chr:site	Use single site on chromosome: chr
 Will include read if:
-	includeflag:[2] (beta)each segment properly aligned according to the aligner, 
+	includeflag:[2] (beta)each segment properly aligned according to the aligner,
 Will discard read if:
-	discardflag:[4] (beta)segment unmapped, 
-</pre>
-</div>
+	discardflag:[4] (beta)segment unmapped,
+```
+</details>
 
-===Example===
+
+### Example
 Example of estimating allele frequencies from bam files
 
-<pre>
+```
 ./angsd -out out -doMaf 2 -bam bam.filelist -doMajorMinor 1 -GL 1 -P 5
-</pre>
+```
 
-===Arguments===
-
-
-;-bam [filelist]
-;-b [filelist]
-
-The filelist is a file containing the full path for each bam file with one filename per row. 
+### Arguments
 
 
-<div class="toccolours mw-collapsible mw-collapsed">
-filelist with 6 individuals
-<pre class="mw-collapsible-content">
+- **-bam [filelist]**
+- **-b [filelist]**
+
+The filelist is a file containing the full path for each bam file with one filename per row.
+
+
+<details>
+<summary>filelist with 6 individuals</summary>
+
+```
 /home/software/angsd/test/smallBam/smallNA12763.bam
 /home/software/angsd/test/smallBam/smallNA11830.bam
 /home/software/angsd/test/smallBam/smallNA12004.bam
 /home/software/angsd/test/smallBam/smallNA06985.bam
 /home/software/angsd/test/smallBam/smallNA11993.bam
 /home/software/angsd/test/smallBam/smallNA12761.bam
-</pre>
-</div>
+```
+</details>
 
-;-r [region]
+
+- **-r [region]**
 Specify a region with in a chromosome using the syntax [chr]:[start-stop]. examples
  chr1:1-10000             \\ first 10000 based for chr1
  chr2:50000-              \\chr2 but exclude the first 50000 bases
  chr11:1-                 \\all of chr11
  chr11:                   \\all of chr11
  chr7:123456              \\position 123456 of chr7
-;-rf [region file] 
+- **-rf [region file] **
 Specify multiple regions in a file using the same syntax as -r
-;-remove_bads [int]=1
+- **-remove_bads [int]=1**
 Same as  the samtools flags -x which removes read with a flag above 255 (not primary, failure and duplicate reads).  0 no , 1 remove (default).
-;-uniqueOnly [int]=0
+- **-uniqueOnly [int]=0**
 Remove reads that have multiple best hits. 0 no (default), 1 remove.
-;-minMapQ [int]=0
+- **-minMapQ [int]=0**
 Minimum mapQ quality.
-;-trim [int]=0
-Number of bases to remove from both ends of the read. 
-;-only_proper_pairs [int]=1
+- **-trim [int]=0**
+Number of bases to remove from both ends of the read.
+- **-only_proper_pairs [int]=1**
 Include only proper pairs (pairs of read with both mates mapped correctly).  1: include only proper (default), 0: use all reads. Only relevant for paired end data.
-;-C [int] =0
+- **-C [int] =0**
 Adjust mapQ for excessive mismatches (as SAMtools), supply -ref.
-;-baq [int]=0
-Perform BAQ computation, remember to cite the[http://bioinformatics.oxfordjournals.org/content/early/2011/02/13/bioinformatics.btr076 | BAQ paper] for this.
+- **-baq [int]=0**
+Perform BAQ computation, remember to cite the[| BAQ paper](http://bioinformatics.oxfordjournals.org/content/early/2011/02/13/bioinformatics.btr076) for this.
 0: No BAQ calcualtion
 
 1:normal BAQ (same as default in SAMtools).
 2:extended BAQ (same as default in SAMtools).
 
-;-redo-baq=0
+- **-redo-baq=0**
 if zero then it will use the existing record
 
 You will need to supply your reference (-ref) for BAQ options.
-;-checkBamHeaders [int]=1
+- **-checkBamHeaders [int]=1**
 Exits if the headers are not compatible for all files. 0 no , 1 remove (default). Not performing this check is not advisable
-;-downSample [float]=0
+- **-downSample [float]=0**
 Randomly remove reads to downsample your data. 0.25 will on average keep 25% of the reads
-;-setMinChunkSize [int]=250
+- **-setMinChunkSize [int]=250**
 Minimum number of sites to read in before starting to analyze - larger number will use more RAM
 
-==Pileup files==
+## Pileup files
 Pileup files are the output files that are generated by SAMtools mpileup.
-<div class="toccolours mw-collapsible mw-collapsed">
-../angsd/angsd -pileup
-<pre class="mw-collapsible-content">
+
+<details>
+<summary>../angsd/angsd -pileup</summary>
+
+```
 	-> angsd version: 0.910-20-g553b991 (htslib: 1.2.1-192-ge7e2b3d) build(Dec  4 2015 12:17:14)
 	-> Analysis helpbox/synopsis information:
-	-> Command: 
+	-> Command:
 ../angsd/angsd -pileup 	-> Fri Dec  4 12:17:53 2015
 ----------------
 multiReader.cpp:
@@ -148,23 +161,26 @@ multiReader.cpp:
 	-minQ	13	(minimum base quality; only used in pileupreader)
 ----------------
 multiReader.cpp:
-</pre>
-</div>
-
-===Example===
+```
+</details>
 
 
-<pre>
+### Example
+
+
+```
 ./angsd -pileup sam.mpileup -nInd 10 -fai hg19.fa.gz.fai
-</pre>
+```
 
-===Arguments===
+### Arguments
 
-;-pileup [filename]
-name of the pileup file. 
-<div class="toccolours mw-collapsible mw-collapsed">
-A pileup file
-<pre class="mw-collapsible-content">
+- **-pileup [filename]**
+name of the pileup file.
+
+<details>
+<summary>A pileup file</summary>
+
+```
 1	13999999	N	3	ggg	I<B	2	Gg	FF	2	Gg	F7	6	ggGgGg	DBA@=2
 1	14000000	N	3	ggg	8EG	2	Gg	BF	1	G	B	7	ggGgGgg	C>B=?:<
 1	14000001	N	2	gg	<@	2	Gg	AC	2	Gg	:<	7	ggGgGgg	DBB?832
@@ -185,43 +201,45 @@ A pileup file
 1	14000016	N	1	t	5	3	TtT	BGC	2	Tt	C@	6	tT$tTtt	C38A9>
 1	14000017	N	3	ccc	17J	3	CcC	BB3	2	Cc	B7	5	ccCcc	D::B?
 1	14000018	N	3	ccc	.:.	3	CcC	B:B	2	Cc	2;	5	ccCcc	<9956
-</pre>
-</div>
+```
+</details>
 
 
-;-nInd [int]
-Number of individuals must be specified. 
-;-fai [filename]
+- **-nInd [int]**
+Number of individuals must be specified.
+- **-fai [filename]**
 The index to the reference genome.
-;-bpl [int]=33554432
+- **-bpl [int]=33554432**
 maximum bytes per line. Increase if the pileup has many individuals.
-;-nLines [int]=50
+- **-nLines [int]=50**
 Number of lines to read at a time. Increasing this number will affect the RAM use.
-;-minQ [int]=0
+- **-minQ [int]=0**
 Minimum base quality score.
 
-===Tutorial===
+### Tutorial
 
-Various softwares can generate pileup format but the most used one is samtools 
+Various softwares can generate pileup format but the most used one is samtools
 
-<pre>
+```
 samtools mpileup -b bam.filelist > sam.mpileup
-</pre>
+```
 
 if you can then use it as input to angsd
-<pre>
+```
 ./angsd -pileup sam.mpileup -nInd 10 -fai hg19.fa.gz.fai -domaf 1 -domajorminor 1 -gl 1
-</pre>
+```
 
-=BCF/VCF files=
+# BCF/VCF files
 BCF/VCF file as input is now included but with some limitations. Only chr,pos and PL tags are being used, and we discard indels.
 
-<div class="toccolours mw-collapsible mw-collapsed">
-./angsd -vcf-gl
-<pre class="mw-collapsible-content">
+
+<details>
+<summary>./angsd -vcf-gl</summary>
+
+```
 	-> angsd version: 0.910-20-g553b991 (htslib: 1.2.1-192-ge7e2b3d) build(Dec  4 2015 12:17:14)
 	-> Analysis helpbox/synopsis information:
-	-> Command: 
+	-> Command:
 ./angsd -vcf-gl 	-> Fri Dec  4 14:35:51 2015
 ----------------
 multiReader.cpp:
@@ -238,23 +256,25 @@ multiReader.cpp:
 	-minQ	13	(minimum base quality; only used in pileupreader)
 ----------------
 multiReader.cpp:
-</pre>
-</div>
+```
+</details>
 
 
-===Example===
+### Example
 
-<pre>
+```
 angsd -vcf-gl ../smallBam/small2.bcf -domajorminor 1 -domaf 1
-</pre>
+```
 
-===Arguments===
+### Arguments
 
-;-vcf-gl [filename]
-name of the vcf file. 
-<div class="toccolours mw-collapsible mw-collapsed">
-A vcf file
-<pre class="mw-collapsible-content">
+- **-vcf-gl [filename]**
+name of the vcf file.
+
+<details>
+<summary>A vcf file</summary>
+
+```
 ##fileformat=VCFv4.2(angsd version)
 ##FORMAT=<ID=GT,Number=1,Type=Integer,Description="Genotype">
 ##FORMAT=<ID=GP,Number=G,Type=Float,Description="Genotype Probabilities">
@@ -275,36 +295,39 @@ A vcf file
 1	14009723	.	G	C	.	PASS	.	GP:GL	0.000345,0.744684,0.254971:-3.800000,-0.301034,0.000000	0.744903,0.255042,0.000055:0.000000,-0.301034,-3.200000
 1	14010597	.	G	A	.	PASS	.	GP:GL	0.000000,0.063511,0.936489:-17.446187,-1.806203,0.000000	0.684326,0.315309,0.000365:0.000000,-0.301034,-2.600000
 1	14010654	.	T	C	.	PASS	.	GP:GL	0.600538,0.348812,0.050650:0.000000,0.000000,0.000000	0.600538,0.348812,0.050650:0.000000,0.000000,0.000000
-</pre>
-</div>
+```
+</details>
 
-;-nLines [int]=50
+
+- **-nLines [int]=50**
 Number of lines to read at a time. Increasing this number will affect the RAM use.
 
-===Tutorial===
+### Tutorial
 
 Create a VCF file using your favorate software or using angsd
-<pre>
+```
 ./angsd -b bam.filelist -dovcf 1 -gl 1 -dopost 1 -domajorminor 1 -domaf 1 -snp_pval 1e-6
-</pre>
+```
 
 you can then use it as input to angsd if you have the GL info
-<pre>
+```
 ./angsd -vcf-gl angsdput.vcf.gz -nind 10 -fai hg19.fa.gz.fai -domaf 1
-</pre>
+```
 
-=Genotype Likelihood Files=
+# Genotype Likelihood Files
 
-==-glf==
-A simple format for genotype likelihoods: This is the format used by ''supersim'' subprogram and the ''-doglf 1'' option in angsd.
+## -glf
+A simple format for genotype likelihoods: This is the format used by *supersim* subprogram and the *-doglf 1* option in angsd.
 This format is binary, 10doubles per individual. -nInd therefore needs to be supplied
 
-<div class="toccolours mw-collapsible mw-collapsed">
-../angsd/angsd -glf
-<pre class="mw-collapsible-content">
+
+<details>
+<summary>../angsd/angsd -glf</summary>
+
+```
 	-> angsd version: 0.910-20-g553b991 (htslib: 1.2.1-192-ge7e2b3d) build(Dec  4 2015 12:17:14)
 	-> Analysis helpbox/synopsis information:
-	-> Command: 
+	-> Command:
 ../angsd/angsd -pileup 	-> Fri Dec  4 12:17:53 2015
 ----------------
 multiReader.cpp:
@@ -321,86 +344,89 @@ multiReader.cpp:
 	-minQ	13	(minimum base quality; only used in pileupreader)
 ----------------
 multiReader.cpp:
-</pre>
-</div>
-
-===Example===
+```
+</details>
 
 
-<pre>
+### Example
+
+
+```
 ./angsd -glf data.glf.gz -nInd 10 -fai hg19.fa.gz.fai
-</pre>
+```
 
-===Arguments===
+### Arguments
 
-;-glf [filename]:
-name of the glf file (gunzipped). 
+- **-glf [filename]:**
+name of the glf file (gunzipped).
 Every genotype likelihood is saved as binary double log scaled. In the following order. AA,AC,AG,AT,... for each individual
-;-nInd [int]
-Number of individuals must be specified. 
-;-fai [filename]
+- **-nInd [int]**
+Number of individuals must be specified.
+- **-fai [filename]**
 The index to the reference genome.
-;-bpl [int]=33554432
+- **-bpl [int]=33554432**
 maximum bytes per line. Increase if the pileup has many individuals.
-;-nLines [int]=50
+- **-nLines [int]=50**
 Number of lines to read at a time. Increasing this number will affect the RAM use.
-;-minQ [int]=0
+- **-minQ [int]=0**
 Minimum base quality score.
 
-===Tutorial===
+### Tutorial
 
-Simulate genotype likelihoods 
+Simulate genotype likelihoods
 
-<pre>
+```
 supersim -outfiles data -nind 10 -nsites 100000 -errate 0.01 -depth 4
-</pre>
+```
 
 then use it as input to angsd
 
-<pre>
+```
 ./angsd -glf data.glf.gz -nInd 10 -fai hg19.fa.gz.fai -domaf 1 -domajorminor 1
-</pre>
+```
 
 
 make GLF file from the chromosome 1
 
-<pre>
+```
 ./angsd -GL 1 -out genolike -doGlf 1 -doMajorMinor 1  -doMaf 2 -SNP_pval 1e-6 -bam bam.filelist -r 1:
-</pre>
+```
 
 recalculate the allele frequencies
 
-<pre>
+```
 ./angsd -glf genolike.glf.gz -nInd 10 -fai hg19.fa.gz.fai -domaf 2 -domajorminor 1
-</pre>
+```
 
-==-glf10_text==
+## -glf10_text
 -glf10_text was added in commit: https://github.com/ANGSD/angsd/commit/46fc3edc181e80c4ad5e6bd644a64d23a5012e0e nov2 2017.
 This allows for reading files in the output format as -doglf 4.
 This is a simple text file with column 1 and column 2 being chromosome/scaffold and position. Then for each individual there are 10 logscaled genotype likelihoods in the order: AA,AC,AG,AT,CC,CG,CT,GG,GT,TT.
 Example runs are:
 First generate an example of this format:
-<pre>
+```
 ./angsd -gl 1 -doglf 4 -bam list -out first -domajorminor 1 -domaf 1
-</pre>
+```
 
 This generates the file first.glf.gz. Which we can then use as input.
 Example here:
-<pre>
- ./angsd -glf10_text first.glf.gz -nind 33 -domaf 1 -domajorminor 1 -fai fai.fai 
-</pre>
+```
+ ./angsd -glf10_text first.glf.gz -nind 33 -domaf 1 -domajorminor 1 -fai fai.fai
+```
 Notice that -nInd and -fai needs to be supplied.
 
-=Genotype Probability Files=
-==Beagle format==
-Genotype probabilities in gz beagle format can be used as input. The format used is the haplotype imputation format outputted from beagle [http://faculty.washington.edu/browning/beagle/beagle.html]. A newer version of beagle uses VCF files.  
+# Genotype Probability Files
+## Beagle format
+Genotype probabilities in gz beagle format can be used as input. The format used is the haplotype imputation format outputted from beagle http://faculty.washington.edu/browning/beagle/beagle.html. A newer version of beagle uses VCF files.
 
-<div class="toccolours mw-collapsible mw-collapsed">
-./angsd -beagle 
-<pre class="mw-collapsible-content">
+
+<details>
+<summary>./angsd -beagle</summary>
+
+```
 	-> angsd version: 0.910-20-g553b991 (htslib: 1.2.1-192-ge7e2b3d) build(Dec  4 2015 12:17:14)
 	-> Analysis helpbox/synopsis information:
-	-> Command: 
+	-> Command:
 ./angsd -beagle 	-> Fri Dec  4 14:03:22 2015
 ----------------
 multiReader.cpp:
@@ -417,51 +443,57 @@ multiReader.cpp:
 	-minQ	13	(minimum base quality; only used in pileupreader)
 ----------------
 multiReader.cpp:
-</pre>
-</div>
-===Example===
+```
+</details>
+
+### Example
 
 Example of estimating allele frequencies from beagle files
 
-<pre>
+```
 ./angsd -out out -doMaf 4 -beagle file.beagle.gprobs.gz -fai ref.fai
-</pre>
+```
 
 
+### Arguments
 
-===Arguments===
-
-; -beagle [fileName]
+- **-beagle [fileName]**
 beagle file name. The file must be gzipped.
 The file format is a single line per site. The first 3 coloums are
-* markerName
-* alleleA
-* alleleB
+- markerName
+- alleleA
+- alleleB
 
-For each individual 3 columns are added. These three columns should sum to one. 
+For each individual 3 columns are added. These three columns should sum to one.
 
-<div class="toccolours mw-collapsible mw-collapsed">
- file with two individuals
-<pre class="mw-collapsible-content">
+
+<details>
+<summary>file with two individuals</summary>
+
+```
 marker alleleA alleleB NA06984 NA06984 NA06984 NA06986 NA06986 NA06986
 chr9_95759065 G A 0.6563 0.3078 0.0358 0.5357 0.4016 0.0627
 chr9_95759152 C A 1 0 0 0 1 0
 chr9_95762332 G A 0.925 0.0734 0.0015 0.894 0.1031 0.0029
 chr9_95762333 A T 0.8903 0.1067 0.003 0.811 0.1797 0.0093
 chr9_95762343 G T 0.9149 0.0835 0.0017 0.8396 0.1541 0.0064
-</pre>
-</div>
-; -intName [int]=1
+```
+</details>
+
+- **-intName [int]=1**
 default 1. If the SNP name are written as chr_position this information will be parsed. If the SNP name is in another format then use -intName 0.
-;-fai [filename]
+- **-fai [filename]**
 The index to the reference genome
-<div class="toccolours mw-collapsible mw-collapsed">
-can also be obtained from the bam header
-<pre class="mw-collapsible-content">
+
+<details>
+<summary>can also be obtained from the bam header</summary>
+
+```
 samtools view -H  file.bam | grep SN |cut -f2,3 | sed 's/SN\://g' |  sed 's/LN\://g' > ref.fai
-</pre>
-</div>
-;-bpl [int]=33554432
+```
+</details>
+
+- **-bpl [int]=33554432**
 maximum bytes per line. Increase if the pileup has many individuals
-;-nLines [int]=50
+- **-nLines [int]=50**
 Number of lines to read at a time. Increasing this number will affect the RAM use
