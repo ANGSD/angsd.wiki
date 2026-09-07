@@ -4,14 +4,14 @@ In order to estimate kinship coefficient then population allele frequencies are 
 If you can obtain population allele frequencies or have a many samples from your population then we recommend that you use NGSrelate has works with ANGSD output. From the estimated IBD probabilities you can then infer the relationship. Below is a table of the expected IBD sharing probabilities assuming no inbreeding
 
 
-| Relationship | $$ K_0 $$ | $$ K_1 $$ | $$ K_2 $$ |
+| Relationship | $K_0$ | $K_1$ | $K_2$ |
 |---|---|---|---|
-| mono-zygotic twin | $$ 0 $$ | $$ 0 $$ | $$ 1 $$ |
-| Parent-Offspring | $$ 0 $$ | $$ 1 $$ | $$ 0 $$ |
-| Full siblings | $$ 0.25 $$ | $$ 0.5 $$ | $$ 0.25 $$ |
-| Half siblings | $$ 0.5 $$ | $$ 0.5 $$ | $$ 0 $$ |
-| First cousins | $$ 0.75 $$ | $$ 0.25 $$ | $$ 0 $$ |
-| Unrelated | $$ 1 $$ | $$ 0 $$ | $$ 0 $$ |
+| mono-zygotic twin | $0$ | $0$ | $1$ |
+| Parent-Offspring | $0$ | $1$ | $0$ |
+| Full siblings | $0.25$ | $0.5$ | $0.25$ |
+| Half siblings | $0.5$ | $0.5$ | $0$ |
+| First cousins | $0.75$ | $0.25$ | $0$ |
+| Unrelated | $1$ | $0$ | $0$ |
 
 
 NGSrelate has its very own website http://www.popgen.dk/software/index.php/NgsRelate
@@ -23,22 +23,22 @@ The full decription of the method can be seen here: [IBSrelate](http://www.popge
 
 |  |  | ind2 |  |
 |---|---|---|---|
-| **ind1** | **$$ G=0 $$** | **$$ G=1 $$** | **$$ G=2 $$** |
-| $$ G=0 $$ | $$ A $$ | $$ D $$ | $$ G $$ |
-| $$ G=1 $$ | $$ B $$ | $$ E $$ | $$ H $$ |
-| $$ G=2 $$ | $$ C $$ | $$ F $$ | $$ I $$ |
+| **ind1** | **$G=0$** | **$G=1$** | **$G=2$** |
+| $G=0$ | $A$ | $D$ | $G$ |
+| $G=1$ | $B$ | $E$ | $H$ |
+| $G=2$ | $C$ | $F$ | $I$ |
 
 
 Here are some usefull ratio of IBS that can be used to say something about relatedness. Here we assume no inbreeding.
 
 | Relationship | Expected ratio | Expected ratio (R1) | Expected ratio (R1) |
 |---|---|---|---|
-| mono-zygotic twin | $$ B,C,D,F,G,H=0 $$ | $$ \frac{E}{B+C+D+F+G+H}= \infty $$ | - |
-| Parent-Offspring | $$ C,G=0 $$ | $$ \frac{E}{B+C+D+F+G+H}=0.5 $$ | - |
-| Full siblings | $$ \frac{E}{C+G}>10 $$ | $$ \frac{E}{B+C+D+F+G+H}>0.5 $$ | $$ \frac{E}{B+C+D+F+G+H}<10/13 $$ |
-| Half siblings | $$ \frac{E}{C+G}>4 $$ | $$ \frac{E}{B+C+D+F+G+H}<4/9 $$ | $$ \frac{E}{B+C+D+F+G+H}> 1/6 $$ |
-| First cousins | $$ \frac{E}{C+G}>8/3 $$ | $$ \frac{E}{B+C+D+F+G+H}<8/19 $$ | $$ \frac{E}{B+C+D+F+G+H}> 1/14 $$ |
-| Unrelated | $$ \frac{E}{C+G}=2 $$ | $$ \frac{E}{B+C+D+F+G+H}<4/10 $$ | $$ \frac{E}{B+C+D+F+G+H}> 0 $$ |
+| mono-zygotic twin | $B,C,D,F,G,H=0$ | $\frac{E}{B+C+D+F+G+H}= \infty$ | - |
+| Parent-Offspring | $C,G=0$ | $\frac{E}{B+C+D+F+G+H}=0.5$ | - |
+| Full siblings | $\frac{E}{C+G}>10$ | $\frac{E}{B+C+D+F+G+H}>0.5$ | $\frac{E}{B+C+D+F+G+H}<10/13$ |
+| Half siblings | $\frac{E}{C+G}>4$ | $\frac{E}{B+C+D+F+G+H}<4/9$ | $\frac{E}{B+C+D+F+G+H}> 1/6$ |
+| First cousins | $\frac{E}{C+G}>8/3$ | $\frac{E}{B+C+D+F+G+H}<8/19$ | $\frac{E}{B+C+D+F+G+H}> 1/14$ |
+| Unrelated | $\frac{E}{C+G}=2$ | $\frac{E}{B+C+D+F+G+H}<4/10$ | $\frac{E}{B+C+D+F+G+H}> 0$ |
 
 
 <img src="RatioRel.png" width="800" />
