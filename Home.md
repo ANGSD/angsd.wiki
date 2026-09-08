@@ -2,33 +2,58 @@
 
 ANGSD is a software for analyzing next generation sequencing data. The software can handle a number of different input types from mapped reads to imputed genotype probabilities. Most methods take genotype uncertainty into account instead of basing the analysis on called genotypes. This is especially useful for low and medium depth data. The software is written in C++ and has been used on large sample sizes.
 
-This program is not for manipulating BAM/CRAM files, but solely a tool to perform various kinds of analysis. We recommend the excellent program [SAMtools](https://www.htslib.org/) for outputting and modifying bamfiles.
+This program is not for manipulating BAM/CRAM files, but solely a tool to perform various kinds of analysis. We recommend the excellent program [SAMtools](http://samtools.sourceforge.net/) for outputting and modifying bamfiles.
 
 ANGSD is also on github: https://github.com/ANGSD/angsd
-
-## Overview
-
-ANGSD reads mapped reads or precomputed genotype likelihoods/probabilities, and most analyses
-work directly on the genotype likelihoods rather than on called genotypes.
+## Overview of input and intermediary data
+The input and intermediary data structures of angsd.
 
 ```mermaid
 flowchart LR
-    i1["BAM / CRAM<br/>mpileup"] --> s1["Sequence data"]
-    i2["VCF / BCF<br/>GLF / beagle"] --> s2["Genotype likelihoods"]
-    i3["beagle"] --> s3["Genotype probabilities"]
-    s1 --> s2 --> s3
-    s1 --> a1["Depth and allele counts<br/>Error estimates<br/>Consensus / random-base fasta<br/>ABBABABA (D-stat)"]
-    s2 --> a2["Allele frequencies and SNP calling<br/>SAF, SFS and thetas / neutrality tests<br/>Fst and PBS<br/>Admixture, inbreeding and HWE<br/>Association<br/>Genotype calling"]
-    s3 --> a3["Genotype calling<br/>Allele frequencies<br/>Association<br/>SFS"]
-    style i1 fill:#ffe0b2,stroke:#e65100
-    style i2 fill:#ffe0b2,stroke:#e65100
-    style i3 fill:#ffe0b2,stroke:#e65100
-    style a1 fill:#bbdefb,stroke:#0d47a1
-    style a2 fill:#bbdefb,stroke:#0d47a1
-    style a3 fill:#bbdefb,stroke:#0d47a1
+    n1["sequence data"]
+    n2["genotype<br/>likelihoods"]
+    n3["genotype<br/>probabilities"]
+    n4["sequence files<br/>bam files<br/>SOAP files"]
+    n5["glf files<br/>glfv3<br/>soapSNP"]
+    n6["genotype prob<br/>beagle output"]
+    n1 --> n2
+    n2 --> n3
+    n4 --> n1
+    n5 --> n2
+    n6 --> n3
+    style n4 fill:#ffe0b2,stroke:#e65100
+    style n5 fill:#ffe0b2,stroke:#e65100
+    style n6 fill:#ffe0b2,stroke:#e65100
 ```
 
-See [Input data](Input) for the supported formats and [Filters](Filters) for read and site filtering.
+## Analysis from sequencing data
+```mermaid
+flowchart TD
+    n1["sequence data"]
+    n2["output<br/>summary stats<br/>phat estimates<br/>error estimates"]
+    n1 --> n2
+    style n2 fill:#bbdefb,stroke:#0d47a1
+```
+
+## Analysis from genotype likelihoods
+
+```mermaid
+flowchart TD
+    n1["genotype<br/>likelihoods"]
+    n2["output<br/>glf files<br/>beagle files<br/>MAF estimates<br/>MAF associations<br/>SNP Calling<br/>realSFS<br/>error estimates<br/>Inbreeding"]
+    n1 --> n2
+    style n2 fill:#bbdefb,stroke:#0d47a1
+```
+
+
+## Analysis from genotype probabilities
+```mermaid
+flowchart TD
+    n1["genotype<br/>probabilities"]
+    n2["output<br/>genotype calling<br/>MAF estimates<br/>associations<br/>SFS"]
+    n1 --> n2
+    style n2 fill:#bbdefb,stroke:#0d47a1
+```
 
 
 # Synopsis

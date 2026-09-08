@@ -70,4 +70,3 @@
 - [Citing angsd](Citing-angsd)
 - [Authors](Authors)
 - [Bugs](Bugs)
-- [Wiki migration](Wiki-migration)

@@ -182,9 +182,8 @@ It depends on the data. As shown on this example [Glcomparison](Glcomparison), t
 # Theory
 Genotype likelihoods are in this context the likelihood the data given a genotype. This is to be understood as we take all the information from our data for a specific position for a single individual, and we use this information to calculate the likelihood for our different genotypes. Since we assume diploid individuals it follows that we have 10 different genotypes.
 
-|  |  |  |  |  |  |  |  |  |  |
-|---|---|---|---|---|---|---|---|---|---|
 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|
 | AA | AC | AG | AT | CC | CG | CT | GG | GT | TT |
 And we write the genotype likelihood as
 $$
