@@ -21,6 +21,7 @@ NGSrelate has its very own website http://www.popgen.dk/software/index.php/NgsRe
 If you do not have population allele frequencies the you cannot estimate kinship coefficients. However, you can still make some claims about the relationship of your samples based on IBS patterns. Below is an example of IBS patterns between two individuals where we ignore the allele types. G is the genotype that counts for example the number of derived or non-reference alleles. Basically it is the 2D SFS where the is just 1 individual in each of the two populations
 The full decription of the method can be seen here: [IBSrelate](http://www.popgen.dk/software/index.php/IBSrelate)
 
+
 |  |  | ind2 |  |
 |---|---|---|---|
 | **ind1** | **$G=0$** | **$G=1$** | **$G=2$** |
@@ -30,6 +31,7 @@ The full decription of the method can be seen here: [IBSrelate](http://www.popge
 
 
 Here are some usefull ratio of IBS that can be used to say something about relatedness. Here we assume no inbreeding.
+
 
 | Relationship | Expected ratio | Expected ratio (R1) | Expected ratio (R1) |
 |---|---|---|---|

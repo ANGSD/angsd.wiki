@@ -7,17 +7,21 @@ This method allow for estimation of the expected genotype count or fractions for
 Examples of genotypes fraction for a single individual
 
 all 10 possible genotypes
+
 | pAA | pAC | pAG | pAT | pCC | pCG | pCT | pGG | pGT | pTT |
 |---|---|---|---|---|---|---|---|---|---|
 | **0.293** | **9.3e-05** | **0.000331** | **7.3e-05** | **0.2** | **7.7e-05** | **0.000411** | **0.204** | **7e-05** | **0.302** |
 
+
 number of derived alleles (use [SFS method](SFS-Estimation))
+
 | pAA | pAD | pDD |
 |---|---|---|
 | **0.9986** | **0.0003168** | **0.001127** |
 
 
 or homozygoes vs. heterogoes
+
 | pHO | pHE |
 |---|---|
 | **0.9987** | **0.0003168** |
@@ -45,6 +49,7 @@ TT 0.0400 0.0130 0.0200 0.0170 0.0150 0.0170 0.0150 0.0240 0.0038 0.0480
 
 
 or the number of derived alleles (use [2D SFS method](2d-SFS-Estimation) for this)
+
 |  |  | ind2 |  |
 |---|---|---|---|
 | **ind1** | **pAA** | **pAD** | **pDD** |
@@ -52,7 +57,9 @@ or the number of derived alleles (use [2D SFS method](2d-SFS-Estimation) for thi
 | pAD | 0.1458 | 0.0324 | 0.0018 |
 | pDD | 0.0081 | 0.0018 | 0.0001 |
 
+
 or the heterozygoes and homozygoes
+
 | HO HO | HO HE | HE HO | HE HE | HO altHO |
 |---|---|---|---|---|
 | **0.6562** | **0.1476** | **0.1476** | **0.0324** | **0.0162** |

@@ -397,11 +397,14 @@ And with a quantitative phenotype (using normal linear regression):
 # Output
 ## Output format
 The output from the association analysis is a list of files called **prefix.lrt**. These are tab separated plain text files, with nine columns.
+
 | Chromosome | Position | Major | Minor | Frequency | N* | LRT (or P) | beta^ | SE^ | highHe* | highHo* | emIter~ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+
 ***** Indicates that these columns are only used for the score test, latent genotype model, hybrid model and dosage model.
 **^** Indicates that these columns are only used for the latent genotype model, hybrid model and dosage model.
 **~** Indicates that these columns are only used for the latent genotype model and hybrid model.
+
 | Field | Description |
 |---|---|
 | **Chromosome** | Chromosome. |
