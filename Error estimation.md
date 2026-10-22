@@ -41,7 +41,7 @@ default 0.001.This is a guess of the error rate in the sample, this is used for 
 This file should contain a start guess of the type specific errors.
 
 
-To further refine what data should be used please see [alleles counts](Allele-Counts) and [input#Bam_files](Input#bam-files).
+To further refine what data should be used please see [alleles counts](Allele-Counts) and [input#Bam_files](Input#bamcram).
 
 ## Example
 The simplest example is:

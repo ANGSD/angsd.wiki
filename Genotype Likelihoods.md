@@ -57,7 +57,7 @@ SYK model requires a file containing the type specific errors, as estimated from
 Discard the sites where we don't have data from **-minInd** individuals. If you have 100 individuals, and you only want to base your downstream analysis on the sites where you have data for at least half your samples then set **-minInd 50**.
 
 ## Filtering
-See  [Input#BAM_files](Input#bam-files) for Bam specific filters.
+See  [Input#BAM_files](Input#bamcram) for Bam specific filters.
 
 # Examples
 SAMtools and GATK likelihood are chosen simply with

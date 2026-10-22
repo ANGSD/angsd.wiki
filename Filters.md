@@ -13,10 +13,10 @@ It follows that some filters will select a subset of data, and some of the filte
 
 # Filters for reads in Bam files
 
-We allow for filtering and manipulation a the read level. These filters include minimum mapping and base qualtity, paired reads and others. Additionally specific regions can be analysed. All of the filters for bam files are described in [Input#BAM_files](Input#bam-files).
+We allow for filtering and manipulation a the read level. These filters include minimum mapping and base qualtity, paired reads and others. Additionally specific regions can be analysed. All of the filters for bam files are described in [Input#BAM_files](Input#bamcram).
 
 # Selected Sites
-For analysing specfic regions see [Input#BAM_files](Input#bam-files). If you are interested in running your analysis at individual sites that are distributed throughout the entire genome, it might be faster to simply to loop over the entire data, but only analyse the data at specific positions. This can be done by supplying the [-sites](Sites) argument. With this approach we also allows for the forcing of major/minor alleles using external information.
+For analysing specfic regions see [Input#BAM_files](Input#bamcram). If you are interested in running your analysis at individual sites that are distributed throughout the entire genome, it might be faster to simply to loop over the entire data, but only analyse the data at specific positions. This can be done by supplying the [-sites](Sites) argument. With this approach we also allows for the forcing of major/minor alleles using external information.
 
 # Allele frequencies
 - **-minMaf [float]: only work with sites with a maf above [float]**
