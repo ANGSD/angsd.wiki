@@ -91,6 +91,7 @@ $$
 - **G: true unobserved genotype **
 
 total likelihood
+
 $$
 p(X|f,F)\sim\prod_i^np(X_i|f,F)=\prod_i^n\sum_{G\in \{0,1,2\}}p(X_i|G)p(G|f,F)
 $$

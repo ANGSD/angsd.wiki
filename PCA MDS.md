@@ -203,9 +203,11 @@ Nind x Nind covariance matrix
 
 
 pairwise distance between individuals
+
 $$
 d_{ij} = \frac{\sum_m^M 1-I_{b_j}(b_i)}{M}
 $$
+
 where M in the number of sites with a read for both individuals. $1-I_{b_j}(b_i)$ is the indicator function which is equal to one with the two individuals i and j have the same base and zero otherwise
 
 ### Covariance

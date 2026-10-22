@@ -22,10 +22,12 @@ The type specific error rates are obtained from maximizing the likehood
 $$
 P(H=h|D=d,e) =  \prod_1^n P(H_i=h_i|D_i=d_i,e)
 $$
+
 where n is the number of sampled bases, $h_i$ is the observed base of the sample, $d_i$ is the obsered base of the outgroup and e is an error rate matrix with entrance $e_{a->b}$ being the rate of
 error from base a to different base b and $e_{a->a}$ being equal to $1-\sum_{b\ne a} e_{a->b}$
 
 We calculate the above by summing over the true unobserved base $T_{i}$
+
 $$
 \begin{align}
 P(H_i=h_i|D_i=d_i,e) &= \sum_{t_i\in\{A,C,G,T,\}} P(H_i=h_i,T_i=t_i|D_i=d_i,e) \\

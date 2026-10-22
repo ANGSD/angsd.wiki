@@ -188,6 +188,7 @@ Genotype likelihoods are in this context the likelihood the data given a genotyp
 | AA | AC | AG | AT | CC | CG | CT | GG | GT | TT |
 
 And we write the genotype likelihood as
+
 $$
 L(G=\{A_1 ,A_2\}|D ) \propto Pr (D|G={A_1 ,A_2 } ),\qquad A_1 ,A_2 \in \{A,C,G,T\}.
 $$
