@@ -230,32 +230,39 @@ if you can then use it as input to angsd
 ```
 
 # BCF/VCF files
-BCF/VCF file as input is now included but with some limitations. Only chr,pos and PL tags are being used, and we discard indels.
+BCF and VCF files (uncompressed, bgzipped `.vcf.gz` or `.bcf`) can be used as input. Choose the option that matches the FORMAT field with the genotype likelihoods or probabilities in your file:
 
+- **-vcf-gl [filename]** use FORMAT/GL (log10 genotype likelihoods, `Type=Float`)
+- **-vcf-pl [filename]** use FORMAT/PL (phred scaled genotype likelihoods, `Type=Integer`). They are converted to GL.
+- **-vcf-gp [filename]** use FORMAT/GP (genotype probabilities, `Type=Float`)
+
+Notes:
+- The number of individuals and the chromosomes are taken from the header, so `-nInd` and `-fai` are not needed. The header must have `##contig` lines; if they are missing add them, e.g. with `bcftools reheader --fai ref.fa.fai`.
+- Only biallelic SNPs are used. Indels, MNPs and other alleles that are not a single base are skipped, also when the file has no INFO/INDEL tag.
+- A PL field declared as `Type=Float` gives "BAD SITE" warnings, PL must be `Type=Integer` as in the VCF specification.
+- `-r` and `-rf` can be used with an indexed file: `.bcf` needs a `.csi` index (`bcftools index`), `.vcf.gz` a `.tbi` or `.csi` index (`tabix -p vcf`).
 
 <details>
 <summary>./angsd -vcf-gl</summary>
 
 ```
-	-> angsd version: 0.910-20-g553b991 (htslib: 1.2.1-192-ge7e2b3d) build(Dec  4 2015 12:17:14)
-	-> Analysis helpbox/synopsis information:
-	-> Command:
-./angsd -vcf-gl 	-> Fri Dec  4 14:35:51 2015
 ----------------
 multiReader.cpp:
 	-nLines	50	(Number of lines to read)
-	-bpl	33554432 (bytesPerLine)
 	-beagle	(null)	(Beagle Filename (can be .gz))
-	-vcf-GL	(null)	(vcf Filename (can be .gz))
-	-vcf-GP	(null)	(vcf Filename (can be .gz))
+	-bgen	(null)	(Bgen Filename)
+	-vcf-GL	(null)	(vcf Filename (can be bcf compressed or uncompressed))
+	-vcf-PL	(null)	(vcf Filename (can be bcf compressed or uncompressed))
+	-vcf-GP	(null)	(vcf Filename (can be bcf compressed or uncompressed))
 	-glf	(null)	(glf Filename (can be .gz))
+	-glf3	(null)	(glf3 Filename (can be .gz))
+	-glf10_text	(null)	(text glf Filename (can be .gz))
 	-pileup	(null)	(pileup Filename (can be .gz))
 	-intName 1	(Assume First column is chr_position)
 	-isSim	0	(Simulated data assumes ancestral is A)
 	-nInd	0		(Number of individuals)
 	-minQ	13	(minimum base quality; only used in pileupreader)
-----------------
-multiReader.cpp:
+	-fai	(null)	(fai file)
 ```
 </details>
 
@@ -263,55 +270,27 @@ multiReader.cpp:
 ### Example
 
 ```
-angsd -vcf-gl ../smallBam/small2.bcf -domajorminor 1 -domaf 1
+angsd -vcf-pl input.bcf -domajorminor 1 -domaf 1 -out out
 ```
 
 ### Arguments
 
-- **-vcf-gl [filename]**
-name of the vcf file.
-
-<details>
-<summary>A vcf file</summary>
-
-```
-##fileformat=VCFv4.2(angsd version)
-##FORMAT=<ID=GT,Number=1,Type=Integer,Description="Genotype">
-##FORMAT=<ID=GP,Number=G,Type=Float,Description="Genotype Probabilities">
-##FORMAT=<ID=PL,Number=G,Type=Float,Description="Phred-scaled Genotype Likelihoods">
-##FORMAT=<ID=GL,Number=G,Type=Float,Description="scaled Genotype Likelihoods (loglikeratios to the most likely (in log10))">
-#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	ind0	ind1
-1	14000873	.	G	A	.	PASS	.	GP:GL	0.000000,0.137003,0.862997:-15.128970,-1.505169,0.000000	0.716266,0.281975,0.001759:0.000000,-0.301034,-1.800000
-1	14001018	.	T	C	.	PASS	.	GP:GL	0.000000,0.081718,0.918282:-13.701492,-1.806203,0.000000	0.850652,0.149348,0.000000:0.000000,-0.602068,-5.699627
-1	14001867	.	A	G	.	PASS	.	GP:GL	0.000489,0.727550,0.271961:-3.600000,-0.301034,0.000000	0.914538,0.085462,0.000000:0.000000,-0.903101,-8.859124
-1	14002422	.	A	T	.	PASS	.	GP:GL	0.000000,0.291570,0.708430:-9.777061,-0.903101,0.000000	0.767047,0.232952,0.000001:0.000000,-0.602068,-5.499530
-1	14002474	.	T	C	.	PASS	.	GP:GL	0.995488,0.004512,0.000000:0.000000,-1.505169,-15.068561	0.965008,0.034992,0.000000:0.000000,-0.602068,-5.899399
-1	14003581	.	C	T	.	PASS	.	GP:GL	0.000000,0.674489,0.325510:-7.200000,-0.602068,0.000000	0.992516,0.007484,0.000000:0.000000,-1.806203,-13.447742
-1	14004623	.	T	C	.	PASS	.	GP:GL	0.000000,0.588345,0.411654:-6.999968,-0.602068,0.000000	0.989186,0.010814,0.000000:0.000000,-1.806203,-12.574310
-1	14007493	.	A	G	.	PASS	.	GP:GL	0.000013,0.541811,0.458176:-5.286503,-0.602068,0.000000	0.398233,0.422941,0.178826:-0.400000,-0.301034,0.000000
-1	14007558	.	C	T	.	PASS	.	GP:GL	0.000000,0.091908,0.908092:-15.524007,-1.505169,0.000000	0.284993,0.442044,0.272964:-0.400000,-0.301034,0.000000
-1	14007649	.	G	A	.	PASS	.	GP:GL	0.000000,0.638610,0.361390:-7.340205,-0.602068,0.000000	0.779442,0.220538,0.000020:0.000000,-0.301034,-3.500000
-1	14008734	.	T	A	.	PASS	.	GP:GL	0.000000,0.280425,0.719575:-13.909454,-1.204135,0.000000	0.757059,0.242817,0.000123:0.000000,-0.301034,-2.800000
-1	14009723	.	G	C	.	PASS	.	GP:GL	0.000345,0.744684,0.254971:-3.800000,-0.301034,0.000000	0.744903,0.255042,0.000055:0.000000,-0.301034,-3.200000
-1	14010597	.	G	A	.	PASS	.	GP:GL	0.000000,0.063511,0.936489:-17.446187,-1.806203,0.000000	0.684326,0.315309,0.000365:0.000000,-0.301034,-2.600000
-1	14010654	.	T	C	.	PASS	.	GP:GL	0.600538,0.348812,0.050650:0.000000,0.000000,0.000000	0.600538,0.348812,0.050650:0.000000,0.000000,0.000000
-```
-</details>
-
+- **-vcf-gl / -vcf-pl / -vcf-gp [filename]**
+name of the vcf/bcf file, see above.
 
 - **-nLines [int]=50**
 Number of lines to read at a time. Increasing this number will affect the RAM use.
 
 ### Tutorial
 
-Create a VCF file using your favorate software or using angsd
+Create a BCF file using your favorite software or using angsd
 ```
-./angsd -b bam.filelist -dovcf 1 -gl 1 -dopost 1 -domajorminor 1 -domaf 1 -snp_pval 1e-6
+./angsd -b bam.filelist -dobcf 1 -gl 1 -dopost 1 -domajorminor 1 -domaf 1 -docounts 1 -snp_pval 1e-6
 ```
 
-you can then use it as input to angsd if you have the GL info
+The BCF file from angsd has both GL and PL, so it can be used with either option
 ```
-./angsd -vcf-gl angsdput.vcf.gz -nind 10 -fai hg19.fa.gz.fai -domaf 1
+./angsd -vcf-pl angsdput.bcf -domaf 1 -domajorminor 1
 ```
 
 # Genotype Likelihood Files
