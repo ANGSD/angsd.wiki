@@ -1,8 +1,8 @@
 # Latests
 Odd versions are github versions...
 
-## Since 0.943 (github master, not released yet)
-https://github.com/ANGSD/angsd/compare/0.943...master
+## 0.944 (2026-11-26)
+https://github.com/ANGSD/angsd/compare/0.943...0.944
 
 New options and output
 - `-beagle-GL` reads a beagle file (e.g. from `-doGlf 2`) as genotype likelihoods, see [Input](Input#beagle-format).
