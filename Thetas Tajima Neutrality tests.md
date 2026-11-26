@@ -99,6 +99,8 @@ The output from the above command are two files out.thetas.gz and out.thetas.idx
 
 Per default the print command will also output the contents of the index file to the stderr.
 
+If you made the thetas files per chromosome, merge them with `thetaStat cat chr1.thetas.idx chr2.thetas.idx -outnames all`, see [thetaStat](ThetaStat#merging-thetas-files).
+
 ## Step 3a: Estimate Tajimas D and other statistics
 ```
 #calculate Tajimas D

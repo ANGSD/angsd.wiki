@@ -103,9 +103,11 @@ For information and parameters concerning the realSFS subprogram go here: [realS
 
 - **-doSaf 2:(version above 0.503) Calculate per site posterior probabilities of the  site allele frequencies based on individual genotype likelihoods while taking into account individual inbreeding coefficients. This is implemented by Filipe G. Vieira.  You need to supply a file containing all the inbreeding coefficients. -indF. Consider if you want to either get the MAP estimate by using all sites, or get the standardized values by conditioning on the called snpsites. See bottom of this page for examples.**
 
-- **-doSaf 3: Calculate the genotype posterior probabilities for all samples forall sites, using an estimate of the sfs (sample allele frequency distribution). This needs a prior distribution of the SFS (which can be obtained from -doSaf 1/realSFS).**
+- **-doSaf 3** has been removed and stops with an error. To get genotype posterior probabilities that use the SFS as prior, use **-doPost 3** with **-pest** (see [Genotype calling](Genotype-calling)).
 
 - **-doSaf 4: Calculate the posterior probabilities of the sample allele frequency distribution for each site based on genotype probabilities. The genotype probabilities should be provided by the using using the -beagle options. Often the genotype probabilities will be obtained by haplotype imputation. **
+
+  -doSaf 4 is the only -doSaf that can be used with **-beagle**, the others need genotype likelihoods and stop with an error. If your beagle file has genotype likelihoods (e.g. from -doGlf 2), read it with **-beagle-GL** and use -doSaf 1.
 
 - **-underFlowProtect [INT] **
 0: (default) no underflow protection. 1: use underflow protection. For large data sets (large number of individuals) underflow projection is needed.

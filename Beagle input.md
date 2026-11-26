@@ -31,4 +31,6 @@ The imputation can be done in beagle using the command
 java -Xmx15000m -jar beagle.jar like=genolike.beagle.gz out=beagleOutName
 ```
 
+The beagle file can also be read back into angsd as genotype likelihoods with **-beagle-GL**, see [Input](Input#beagle-format).
+
 Beagle outputs phasing and genotype probabilities. These can be using in ANGSD for downstream analysis such as [MAF estimation](Allele-Frequencies) and [Association testing](Association)

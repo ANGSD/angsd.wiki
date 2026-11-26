@@ -16,34 +16,55 @@ See also [SFS Estimation](SFS-Estimation) and [2d SFS Estimation](2d-SFS-Estimat
 # Brief overview
 # Options
 ```
-	-> ---./realSFS------
-	-> EXAMPLES FOR ESTIMATING THE (MULTI) SFS:
+./realSFS
+Usage:
+	realSFS [options] deme1.saf.idx [deme2.saf.idx ...]	(calculates [multi-]SFS)
+	realSFS subcommand					(displays usage for subcommands)
+Options:
+	-r chrom[:start-end]	(use only sites in specified region)
+	-sites ?		(use only these sites, see 'Notes')
+	-anc ?			(??, see 'Notes')
+	-ref ?			(??, see 'Notes')
+	-cores 1		(number of threads)
+	-tole 1e-10		(convergence tolerance for EM)
+	-maxiter 100		(maximum number of EM iterations)
+	-bootstrap 0		(number of bootstrap replicates)
+	-resample_chr 0		(0 = bootstrap sites; 1 = bootstrap chromosomes/contigs)
+	-emaccl 1		(0 = regular EM; 1 = accelerated EM)
+	-fold 0			(0 = unfolded SFS; 1 = folded SFS)
+	-nsites 0		(number of sites to use in calculation; 0 = all sites)
+	-seed 0			(random seed for start values and bootstrap; 0 = from the clock; -1 = flat start values and a fixed seed)
+Subcommands:
+	bins			(print SFS bins corresponding to flattened output)
+	cat			(concatenate two SAF files)
+	check			(checks that positions are ordered correctly)
+	dadi			(call SFS bin for each site via empirical Bayes)
+	fst			(index and calculate per-site Fst)
+	print			(print SAF in various formats)
+	print_header		(print SAF index information)
+	saf2theta		(create inputs for theta calculation in bands)
+	text2saf		(convert text saffile to binary safv3 file)
+	winsfs			(Window SFS might be more stabile)
+Examples:
+	#one-dimensional SFS
+	./realSFS deme.saf.idx
 
-	-> Estimate the SFS for entire genome??
-	-> ./realSFS afile.saf.idx
+	#one-dimensional SFS for all of chromosome 22
+	./realSFS deme.saf.idx -r chr22
 
-	-> 1) Estimate the SFS for entire chromosome 22 ??
-	-> ./realSFS afile.saf.idx -r chr22
+	#two-dimensional SFS for all of chromosome 22
+	./realSFS deme1.saf.idx deme2.saf.idx -r chr22
 
-	-> 2) Estimate the 2d-SFS for entire chromosome 22 ??
-	-> ./realSFS afile1.saf.idx  afile2.saf.idx -r chr22
+	#estimate the SFS for the first 500Mb (including multiple chromosomes)
+	./realSFS deme.saf.idx -nsites 500000000
 
-	-> 3) Estimate the SFS for the first 500megabases (this will span multiple chromosomes) ??
-	-> ./realSFS afile.saf.idx -nSites 500000000
+	#estimate the SFS for a specified region (e.g. around a gene)
+	./realSFS deme.saf.idx -r chr2:135000000-140000000
 
-	-> 4) Estimate the SFS around a gene ??
-	-> ./realSFS afile.saf.idx -r chr2:135000000-140000000
-
-	-> Other options [-P nthreads -tole tolerence_for_breaking_EM -maxIter max_nr_iterations -bootstrap number_of_replications]
-
-	-> See realSFS print for possible print options
-	-> Use realSFS print_header for printing the header
-
-	->------------------
-	-> NB: Output is now counts of sites instead of log probs!!
-	-> NB: You can print data with ./realSFS print afile.saf.idx !!
-	-> NB: Higher order SFS's can be estimated by simply supplying multiple .saf.idx files!!
-	-> NB: Program uses accelerated EM, to use standard EM supply -m 0
+	#generate 100 bootstrap replicates of SFS by resampling contigs
+	./realSFS deme.saf.idx -bootstrap 100 -resample_chr 1
+Notes:
+	Output is the maximum likelihood estimate of sites for each SFS bin, as a flattened array. If multiple index files are supplied, the joint SFS is calculated. To see the SFS bins associated with each value in the array, use the 'bins' subcommand (especially useful for folded multidimensional SFS). Bootstrap replicates are output one/line after the MLE.
 ```
 ## Estimating SFS
 ```
@@ -99,6 +120,29 @@ So each line in your Whit.saf.ml, is an SFS for a region.
 # Output
 Main results are printed to the stdout. These are the expected values.
 For 2dsfs the results is a single line, assuming we have n categories in population1 and m categories in population2, then the first m values will be the SFS for the first category in population1, etc.
+
+For two populations realSFS also writes the weighted fst of the 2d sfs to stderr (Reynolds, or Bhatia/Hudson with `-whichFst 1`), e.g.
+```
+	-> Fst (weighted, Reynolds) from the 2d sfs: 0.042349
+```
+This is the same value as the weighted fst from `realSFS fst index` followed by `realSFS fst stats`, so for a global fst you don't need those two steps. stdout is still only the sfs. It is not given with `-fold 1`. See [Fst](Fst).
+
+# Random seed and bootstrap
+The EM starts from random start values, and `-bootstrap` resamples sites (or chromosomes with `-resample_chr 1`). Both use `-seed`:
+- **-seed 0** (default): the seed is taken from the clock and written to stderr (`-> Using 1234 as seed, use -seed 1234 to get the same result again`). Every run gives new bootstrap replicates.
+- **-seed N**: a fixed seed, so the run can be repeated.
+- **-seed -1**: flat start values and a fixed seed. This was the default in 0.943 and earlier, and it gives the same bootstrap replicates in every run.
+
+Because the start values are random, the estimated SFS can differ slightly between runs. Use a fixed seed (or `-seed -1`) to get exactly the same result.
+
+# Using an sfs file with -sfs
+The `-sfs` option (used by `saf2theta`, `fst index` and as start values) needs a file with a single sfs on one line. With `-nSites` (and `-bootstrap`) realSFS writes one sfs per line, and realSFS stops with an error if such a file is given with `-sfs`. Sum the lines into one sfs first, e.g.
+```
+awk '{for(i=1;i<=NF;i++)s[i]+=$i}END{for(i=1;i<=NF;i++)printf "%f ",s[i];print ""}' blocks.sfs >sum.sfs
+```
+
+# Exit codes
+realSFS exits with 1 when a saf file or the `-sfs` file can't be read, so pipelines stop on the error.
 
 # NB
 Use as many sites as possible, for more reliable estimates.

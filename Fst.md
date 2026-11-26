@@ -18,6 +18,10 @@ In the latest github version there is a different fst estimator which should be 
 ./realSFS fst index [saf.idx's] -whichFst 1
 ```
 
+In versions after 0.943 realSFS also writes the weighted fst to stderr when it estimates a 2d sfs (Reynolds, or Bhatia/Hudson with `-whichFst 1`). It is the same value as `Fst.Weight` from `realSFS fst stats`, so for a global fst the `fst index` and `fst stats` steps are not needed. They are still needed for per-site fst and windows. It is not given with `-fold 1`.
+
+If you use `-sites` with `realSFS fst index`, chromosomes in the saf files that have no sites in the `-sites` file are skipped. Older versions could write the sites of another chromosome under their name.
+
 # Note about fst for folded spectra
 - Earlier versions of angsd/realSFS could output folded 1d sample allele frequencies which would be usefull for 1population neutrality test like Tajima. This is however not appropriate to use for calculating fst since the folding was done within population.
 
@@ -32,6 +36,8 @@ Therefore please remember to add -fold 1 if you want angsd (the realSFS subfunct
 ../angsd -b list2  -anc hg19ancNoChr.fa -out pop2 -dosaf 1 -gl 1
 #calculate the 2dsfs prior
 ../misc/realSFS pop1.saf.idx pop2.saf.idx >pop1.pop2.ml
+#the weighted fst of the 2d sfs is written to stderr, e.g.
+-> Fst (weighted, Reynolds) from the 2d sfs: 0.042349
 #prepare the fst for easy window analysis etc
 ../misc/realSFS fst index pop1.saf.idx pop2.saf.idx -sfs pop1.pop2.ml -fstout here
 #get the global estimate

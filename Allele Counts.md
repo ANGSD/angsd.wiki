@@ -7,29 +7,36 @@ You can output summary statistics such as Q score distribution **-doQsDist**, de
 # Brief Overview
 ```
 ./angsd -doCounts
-	-> angsd version: 0.560	 build(Dec  4 2013 13:27:02)
-	-> Analysis helpbox/synopsis information:
----------------
-analysisCount.cpp:
+abcCounts.cpp:
 	-doCounts	0	(Count the number A,C,G,T. All sites, All samples)
-	-minQ		13	(remove bases with qscore<minQ)
-	-minQfile	(null)	 file with individuals quality score threshold)
+	-doEBD	0	(Calculate effective basedepth, this will be output in bcffile, beta)
+	-minQfile	(null)	(file with individual quality score thresholds)
 	-setMaxDepth	-1	(If total depth is larger then site is removed from analysis.
 				 -1 indicates no filtering)
 	-setMinDepth	-1	(If total depth is smaller then site is removed from analysis.
 				 -1 indicates no filtering)
-	-trim		0	(trim ends of reads)
+	-setMaxDepthInd	-1	(If depth per sample is larger then individual is removed from analysis (from site).
+				 -1 indicates no filtering)
+	-setMinDepthInd	-1	(If depth per sample is smaller then individual is removed from analysis (from site).
+				 -1 indicates no filtering)
 	-minInd		0	(Discard site if effective sample size below value.
+				 0 indicates no filtering)
+	-setMaxDiffObs	0	(Discard sites where we observe too many different alleles in the first sample.
 				 0 indicates no filtering)
 Filedumping:
 	-doDepth	0	(dump distribution of seqdepth)	.depthSample,.depthGlobal
 	  -maxDepth	100	(bin together high depths)
 	-doQsDist	0	(dump distribution of qscores)	.qs
+	-minQ	13	(minimumQ)
 	-dumpCounts	0
 	  1: total seqdepth for site	.pos.gz
-	  2: seqdepth persample		.pos.gz,.counts.gz
-	  3: A,C,G,T sum all samples	.pos.gz,.counts.gz
+	  2: seqdepth per sample		.pos.gz,.counts.gz
+	  3: A,C,G,T sum over samples	.pos.gz,.counts.gz
 	  4: A,C,G,T sum every sample	.pos.gz,.counts.gz
+	  5: mean read length	.pos.gz,.counts.gz
+	-iCounts	0 (Internal format for dumping binary single chrs,1=simple,2=advanced)
+	-qfile	(null)	(Only for -iCounts 2)
+	-ffile	(null)	(Only for -iCounts 2)
 ```
 
 # Options
@@ -43,7 +50,13 @@ Default -1. If the total depth is below this value, the site is discarded
 - **-setMaxDepth [int]**
 Default -1. If the total depth is above this value, the site is discarded
 - **-minQfile [fileName]**
-Default NULL. File with individual base quality score. This should be a file with the number of rows matching the number of individuals and the number of columns should either be 1 or 4. If four columns are given then a separate quality threshold is used for each base (A C G T). Both space and tab is acceptable as delimiters.
+Default NULL. File with individual base quality score. This should be a file with the number of rows matching the number of individuals and the number of columns should either be 1 or 4. If four columns are given then a separate quality threshold is used for each base (A C G T). Both space and tab is acceptable as delimiters. -minQfile is an extra quality filter, so -minQ and the depth filters below are still used.
+- **-setMinDepthInd [int] / -setMaxDepthInd [int]**
+Default -1. If the depth of a sample is below/above this value, the sample is removed from the site.
+- **-setMaxDiffObs [int]**
+Default 0. Discard sites where more than this number of different bases are observed in the first sample.
+
+-dumpCounts, -doDepth, -doQsDist and -iCounts need -doCounts 1, otherwise angsd stops with e.g. `-dumpCounts needs -doCounts 1`. -doCounts can't be calculated from GL/GP input (-glf, -vcf-gl, -beagle, ...). Errors exit with code 1.
 
 ## output summary
 
@@ -117,6 +130,10 @@ ind0_A ind0_C ind0_G ind0_T ind1_A ind1_C ind1_G ind1_T ind2_A ind2_C ind2_G ind
 0 0 0 1 0 0 0 0 0 0 0 1
 0 0 1 0 0 0 0 0 0 0 1 0
 0 1 0 0 0 0 0 0 0 0 0 0
+```
+5: Prints the mean read length and the number of reads covering each site, summed over all individuals, to the .pos.gz file.
+```
+chr	pos	meanReadLength	depth
 ```
 ### Example
 Print the individuals depth from bam files

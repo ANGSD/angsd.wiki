@@ -11,7 +11,7 @@ The type specific errorrates is an $4\times 4$ matrix, with the error rates of o
 The method for estimating type specific errors is described in [Kim2011](Kim2011), and is based on the *counts* of the 4 different nucleotides. This method should be applied to the sites that are variable and the measure for variability is the simple MAF estimator that is described in [Li2010](Li2010). The idea of the method is briefly described [here](ErrorSykMethod)
 
 
-- **NB The analysis will use at least a prespecified number of sites (-minSites) for that analysis. If you do not have this number of variable sites, then the analysis will not be performed.**
+- **NB The error rates are estimated for each block of -minSites variable sites. The sites left after the last block are estimated at the end of the run, so with fewer than -minSites variable sites there is a single estimate from all of them. (In 0.943 and earlier these sites were not used, and there was no estimate with fewer than -minSites sites.)**
 
 ## Brief Overview
 ```
@@ -32,7 +32,7 @@ analysisEstError.cpp:
 
 ## Options
 - **-minSites [int]**
-default 10000. This is the minimum number of sites we used in the analysis. Every time this number of variable sites is read the error rates are estimated. This means that multiple error rates are estimated if the number of variable sites in you data exceeds the minimum number of sites.
+default 10000. This is the minimum number of sites we used in the analysis. Every time this number of variable sites is read the error rates are estimated. This means that multiple error rates are estimated if the number of variable sites in you data exceeds the minimum number of sites. The remaining sites at the end are estimated as one last block, which can be smaller than -minSites. The sites are used in the order of the genome, so the results are the same for any -nThreads.
 - **-minPhat [float]**
 default 0.005. This means we only run the error estimation on sites with a MAF>0.005. This should be modified according to the number of samples in the dataset.
 - **-eps [float]**

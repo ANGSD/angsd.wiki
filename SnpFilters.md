@@ -6,7 +6,7 @@ Angsd has different snpfilters/snpstats.
   - deviation from HWE
   - Wilcox rank sum test for qscore bias
   - edge bias
-  - hetbias filter (based on reads of the genotypes that are called to be heterozygotes. This therefore requires -doGeno option)
+  - hetbias filter (based on reads of the genotypes that are called to be heterozygotes. This therefore requires -doGeno and -doPost)
 
 The 3 strand bias filters are described here: http://www.biomedcentral.com/1471-2164/13/666
 
@@ -27,11 +27,49 @@ Some examples are
 ```
 -sb_pval
 -qscore_pval
+-mapQ_pval
 -hwe_pval
 -edge_pval
+-hetbias_pval
 ```
 
 Sites with pvalue in the interval (0-cutoff) will be discarded.
+
+The filters are only read together with **-doSnpStat 1**. Without it angsd stops with e.g. `-sb_pval needs -doSnpStat 1`. Furthermore
+- the statistics are calculated from the reads, so they need BAM/CRAM or -pileup input. Input without reads (-glf, -vcf-gl, -beagle, ...) gives an error.
+- **-hwe_pval** needs **-doHWE 1**. Without -doHWE the HWE column is `nan:nan`.
+- **-hetbias_pval** needs **-doGeno** and **-doPost**, otherwise angsd stops with an error.
+- distances to the read end above 255 are counted as 255, so for reads longer than about 510bp the edge test only sees the first and last 255 bases.
+
+Errors exit with code 1.
+
+# Options and output columns
+```
+abcFilterSNP.cpp:
+	-doSnpStat	0	(1: write per site statistics to .snpStat.gz)
+	-edge_pval	-1	(remove sites with an edge bias p-value below)
+	-mapQ_pval	-1	(remove sites with a mapping quality bias p-value below)
+	-sb_pval	-1	(remove sites with a strand bias p-value below)
+	-hwe_pval	-1	(remove sites with a HWE p-value below, needs -doHWE 1)
+	-qscore_pval	-1	(remove sites with a base quality bias p-value below)
+	-hetbias_pval	-1	(remove sites with a heterozygote bias p-value below, needs -doGeno and -doPost)
+
+	A p-value of -1 means the filter is not used.
+	Needs the reads (bam/cram or -pileup input) and -doMajorMinor. The statistics are
+	calculated from the bases that are the major or the minor allele.
+
+	The columns in .snpStat.gz are:
+	  chromosome, position
+	  number of bases: +Major +Minor -Major -Minor (+/- is the strand)
+	  strand bias SB1:SB2:SB3, SB3 is the Fisher exact p-value used by -sb_pval
+	  HWE_LRT:HWE_pval (nan:nan without -doHWE 1)
+	  Z:p-value of the Mann-Whitney tests between major and minor bases for
+	  base quality, mapping quality and distance to the nearest read end (edge).
+	  Distances above 255 are counted as 255.
+	  With -doGeno: the base counts as above but only in the heterozygotes, their sum, and
+	  hetStat:p-value of a chi-square test that the two alleles are 50/50 in the heterozygotes
+	Only the sites that pass all filters are written.
+```
 
 # Example Output
 

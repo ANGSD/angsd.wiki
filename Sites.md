@@ -11,14 +11,25 @@ And append **-rf chrs.txt** to your argument list.
 
 # Brief overview
 ```
---------------
 abcFilter.cpp:
-	-sites		(null)	(File containing sites to keep (chr pos))
-	-sites		(null)	(File containing sites to keep (chr regStart regStop))
-	-sites		(null)	(File containing sites to keep (chr pos major minor))
-	-minInd		0	Only use site if atleast minInd of samples has data
+	-sites		(null)	File containing sites to keep. Columns can be:
+				 (chr pos)
+				 (chr regStart regStop)
+				 (chr pos major minor)
+				 (chr pos major minor af ac an)
+	-minInd		0	Only use site if at least minInd of samples has data (requires BAM/CRAM or pileup input)
+	-setMinDepthInd	1	Only count a sample as having data if it has at least this depth (same option as in -doCounts, 1 and -1 are the same here)
+	-capDepth	-1	Only use the first capDepth reads of each sample at each site, in pileup order (requires BAM/CRAM or pileup input)
+	-strict		1	(experimental) 0: -sites only removes chromosomes that are absent from the file
 	1) You can force major/minor by -doMajorMinor 3
 	And make sure file contains 4 columns (chr tab pos tab major tab minor)
+```
+```
+./angsd sites
+	Examples:
+	1) ./angsd sites index filename.txt [-o offset -compl doCompl]
+	2) ./angsd sites print filename.txt [chromosome]
+	3) ./angsd sites print_header filename.txt [chromosome]
 ```
 The -sites file is a nice ascii text file. ANGSD requires that a binary index version is generated. This is done by
 ```
@@ -32,11 +43,14 @@ File containing the sites to include in analysis. If the site does not exist in 
 Only keep those sites where we have data for at least this number of individuals.
 
 
-We support 3 different kinds of inputfiles for filtering.
+We support these kinds of inputfiles for filtering. The number of columns must be the same on every line.
 
-1. Either the user supply a file containing chromsome and positions
-1. Or supply regions like chr tab regStart tab regSTop
-1. Or supply a file containing chromosome,position, major and minor
+1. 2 columns: chromosome and position
+1. 3 columns: regions like chr tab regStart tab regStop. The positions are 1-based and both regStart and regStop are included (this is not BED, see below). regStop must not be before regStart.
+1. 4 columns: chromosome, position, major and minor
+1. 7 columns (experimental): chromosome, position, major, minor, af, ac and an
+
+Other numbers of columns give an error. Errors when indexing, e.g. a chromosome that appears in two separate parts of the file, exit with code 1.
 
 Only sites contained in the filter file will be outputted. If you supply an augmented filter for the purpose of forcing a major and minor state then remember to supply '-doMajorMinor 3'
 
@@ -78,7 +92,7 @@ Example of a file containing information of major and minor. File must be tab se
 ```
 The major and minor state can also be encoded as 0,1,2,3,4. With 0=A,1=C,2=G,3=T,4=N
 
-We do not require the positions to be sorted, but we require that the file is grouped by chromosome name.
+We do not require the positions to be sorted, but we require that the file is grouped by chromosome name. A chromosome that appears twice (with another chromosome in between) gives an error.
 
 ## Internal representation
 If a filter file has been supplied as '-sites filter.txt', then ANGSD will parse the entire filter.txt file and generate binary representations and dump these in the outputfiles called
@@ -89,6 +103,7 @@ These can be printed using the command
 ```
 angsd sites print filter.txt
 ```
+With 4 or 7 columns, `sites print` writes the major and minor as bases (A, C, G, T).
 
 # Requirements
 The file should be sorted according to column1.

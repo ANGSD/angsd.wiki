@@ -1,5 +1,41 @@
 # Latests
 Odd versions are github versions...
+
+## Since 0.943 (github master, not released yet)
+https://github.com/ANGSD/angsd/compare/0.943...master
+
+New options and output
+- `-beagle-GL` reads a beagle file (e.g. from `-doGlf 2`) as genotype likelihoods, see [Input](Input#beagle-format).
+- `thetaStat cat` merges thetas files from different chromosomes, see [thetaStat](ThetaStat).
+- realSFS writes the weighted fst of a 2d sfs to stderr, see [Fst](Fst).
+- `-doBcf` writes FORMAT/AD with `-doCounts`, and missing GL/PL/GP for samples without data, see [Vcf](Vcf).
+- angsd prints how many reads were read, used and removed by each read filter, see [Input](Input#read-counts). The .arg file is written at the start of the run.
+
+Changed behaviour
+- realSFS `-seed` is 0 by default, so the seed is taken from the clock and `-bootstrap` gives new replicates in every run. `-seed -1` gives the old behaviour, see [realSFS](RealSFS).
+- `-doError` also uses the sites after the last block of `-minSites` sites, see [Error estimation](Error-estimation).
+- `-doSaf 3` has been removed. `-doSaf` with `-beagle` input needs `-doSaf 4`.
+- BAM/CRAM files that are not sorted by position, are damaged, or have no index with `-r/-rf` stop with an error.
+- The snpStat filters (`-sb_pval`, `-hwe_pval`, ...) need `-doSnpStat 1`, and `-hetbias_pval` needs `-doGeno`, see [SnpFilters](SnpFilters).
+- A vcf/bcf `##contig` length that differs from the fasta is a warning, not an error.
+- `-sites` files must have 2, 3, 4 or 7 columns, see [Sites](Sites).
+- Errors now exit with code 1 instead of 0 in angsd, realSFS and thetaStat.
+
+Bug fixes
+- `-doSaf` with `-nThreads` above 1 and vcf/beagle/glf input could put the last sites of a chromosome in the index of the next one.
+- `-doSaf` wrote the saf values of other sites when a filter after it (e.g. `-sb_pval`) removed sites.
+- realSFS with `-sites` used other chromosomes when a chromosome had no sites.
+- `-rmTriallelic` left out the AA genotype and removed biallelic sites.
+- `-pileup` input read `,` as a forward strand base, so `-sb_pval` removed most sites.
+- Large PL values in vcf/bcf input gave -inf likelihoods.
+- `-doAsso` gives a nan p-value instead of stopping when a phenotype has no variance.
+- `-doError` with `-nThreads`, `-doCounts` (`-dumpCounts 5`, `-minQfile` with the depth filters, `-doEBD`), `-doSnpStat` (crashes with long reads and MAPQ 255), `-doAbbababa` (unsorted regions, `-seed`), `-doAncError` (.ancErrorChr) and `-sites` indexing.
+
+## Earlier versions
+- 0.942 https://github.com/ANGSD/angsd/compare/0.942...0.943
+- 0.941 https://github.com/ANGSD/angsd/compare/0.941...0.942
+- 0.940 https://github.com/ANGSD/angsd/compare/0.940...0.941
+- 0.939 https://github.com/ANGSD/angsd/compare/0.939...0.940
 - 0.937 https://github.com/ANGSD/angsd/compare/0.937...0.939
 - 0.935 https://github.com/ANGSD/angsd/compare/0.935...0.937
 - 0.933 https://github.com/ANGSD/angsd/compare/0.933...0.935
