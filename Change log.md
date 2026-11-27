@@ -1,6 +1,27 @@
 # Latests
 Odd versions are github versions...
 
+## Github version (after 0.944)
+https://github.com/ANGSD/angsd/compare/0.944...master
+
+New options and output
+- With `-P` above 1 the BAM/CRAM files are decompressed by a thread pool shared by all files. On 99 bam files `-doCounts 1 -P 4` went from 13.3s to 8.7s. It uses about 0.6MB more memory per file.
+- `-r/-rf` regions that overlap give a warning, the sites in the overlap are used more than once, see [Regionfile](Regionfile).
+
+Changed behaviour
+- `-doGlf 5` has been removed, use `-doGlf 1` (binary) or `-doGlf 4` (text) for the 10 genotype likelihoods.
+- `-doRad` is deprecated, use `-doCounts 1 -dumpCounts 4` or `-doSnpStat 1`.
+- `-GL 4` stops with an error when a sample has a depth of 20000 or more at a site, see [Genotype Likelihoods](Genotype-Likelihoods).
+- `-doMajorMinor 7` needs `-ref`, see [Major Minor](Major-Minor).
+- Missing or wrong arguments for `-doGeno`, `-doPost`, `-doMaf`, `-doMajorMinor`, `-GL`, `-doGlf`, `-iCounts` and `-doRad` exit with code 1 instead of 0.
+
+Bug fixes
+- A BAM/CRAM file without reads (empty, all reads filtered or none in a `-r/-rf` region) could stop the other files, so most of their data was lost or sites were printed twice.
+- `-doGeno` called individuals without data as major/major with `-postCutoff` below 1/3.
+- `-iCounts 2` skipped sites without indels.
+- `-show 1` crashed or gave a wrong pileup for reads with an indel before the first aligned base (e.g. 5S2D10M).
+- Crashes: `-doMajorMinor 6/7` with N bases, `-doMajorMinor 1/4/5` when no major/minor could be chosen, an unknown `-doMajorMinor`, `-doMajorMinor 7` without `-ref`, and `-doRad` with more than one sample or input other than BAM/pileup.
+
 ## 0.944 (2026-11-26)
 https://github.com/ANGSD/angsd/compare/0.943...0.944
 

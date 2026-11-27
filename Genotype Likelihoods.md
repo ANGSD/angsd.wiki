@@ -51,7 +51,7 @@ This will discards [int] bases at both ends of the reads when calculating the ge
 default is `angsd_tmpdir`. SOAPsnp generates a mismatch matrix for each BAM file and based on this mismatch matrix it calculates the type specific errors for each position in the read. So for each BAM file it generates two files, to avoid cluttering up the working directory you can specify a folder that should be used. SOAPsnp assumes that all reads have the same length, if this is not the case this model might not be suited (also true for other recalibration tools).
 
 - **-errors [fileName]**
-SYK model requires a file containing the type specific errors, as estimated from [-doError 1](Error-estimation).
+SYK model requires a file containing the type specific errors, as estimated from [-doError 1](Error-estimation). The SYK model works below a depth of 20000 per sample at a site, above it angsd stops with an error (remove such sites with e.g. **-setMaxDepthInd**).
 
 - **-minInd [int]**
 Discard the sites where we don't have data from **-minInd** individuals. If you have 100 individuals, and you only want to base your downstream analysis on the sites where you have data for at least half your samples then set **-minInd 50**.

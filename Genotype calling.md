@@ -62,7 +62,7 @@ set genotypes to missing if the individual depth is larger than [int]
 set genotypes to missing if less than [float] of the bases are the major or minor (likely a triallic site). e.g. 0.1 means that less than 10% of reads in this individual is either the major or the minor
 
 - **-postCutoff [float]**
-Call only a genotype with a posterior above this threshold.
+Call only a genotype with a posterior above this threshold. An individual without data (the same posterior for the 3 genotypes) is never called, also with a cutoff below 1/3.
 
 NB if the raw posterior dump is requested the -postCutoff is not used
 

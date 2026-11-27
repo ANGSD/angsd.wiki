@@ -19,3 +19,4 @@ If you have more than one region of interest then you can supply a file containi
 ```
 ./angsd -bam bamfiles.list -rf region.file
 ```
+Regions are used as they are given, so if regions overlap (also with **-r**) the sites in the overlap are used more than once, e.g. twice in the saf or counts files. angsd then warns with the number of overlapping regions and the first overlap.

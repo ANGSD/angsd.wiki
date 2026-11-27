@@ -14,6 +14,8 @@ abcMajorMinor.cpp:
 	3: use major and minor from a file (requires -sites file.txt)
 	4: Use reference allele as major (requires -ref)
 	5: Use ancestral allele as major (requires -anc)
+	6: Use EBD for major and minor (requires read data)
+	7: Use EBD for minor (Major is ref) (requires -ref and read data, (similar to SAMtools))
 	-rmTrans: remove transitions 0
 	-skipTriallelic	0
 ```
@@ -43,6 +45,11 @@ You can force the major allele according to the reference states if you have def
 You can force the major allelel according to your ancestral states if you have defined those **-anc**. The minor allele will be inferred based on the genotype likelihood (see do major minor 1)
 - **-doMajorMinor 5**
 - **-anc [fasta.fa]**
+
+## From the base qualities (EBD)
+For BAM/CRAM or pileup input the major and minor can be chosen from the base qualities, as done by bcftools mpileup: for each individual the qualities of each base (capped by the mapping quality, between 4 and 63) are divided by the total of the individual, and summed over the individuals. N bases are not used.
+- **-doMajorMinor 6** the two bases with the largest sums are the major and minor.
+- **-doMajorMinor 7** the reference is the major (needs **-ref**, sites where it is N are removed) and the minor is the other base with the largest sum.
 
 # Theory
 Assuming that the considered site is diallelic, we infer those two alleles using the genotype likelihoods. Let $\{M,m\}$ denote the two possible alleles at the diallelic site, then the maximum likelihood estimate of this pair is found using the likelihood function
