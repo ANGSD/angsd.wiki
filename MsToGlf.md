@@ -89,9 +89,9 @@ And we run -doSaf 1 on both files
 
 And finally lets estimate the 2dsfs using the full ML method included in **realSFS**:
 ```
-realSFS 2dsfs pop1.saf pop2.saf 24 16 -P 4 >pop.em.ml
+realSFS pop1.saf.idx pop2.saf.idx -P 4 >pop.em.ml
 ```
-The output is 25x17 matrix
+The output is a single line with the 25x17 values (the first 17 values are for 0 derived alleles in pop1, etc.)
 You can then read in the data in R and barplot the marginals
 
 ```

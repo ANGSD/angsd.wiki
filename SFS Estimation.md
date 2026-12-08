@@ -94,7 +94,7 @@ NB:
 
 ```
 misc/realSFS
-./realSFS afile.saf.idx [-start FNAME -P nThreads -tole tole -maxIter  -nSites ]
+./realSFS afile.saf.idx [-sfs FNAME -P nThreads -tole tole -maxIter INT -nSites INT]
 ```
 For information and parameters concerning the realSFS subprogram go here: [realSFS](RealSFS)
 

@@ -22,6 +22,17 @@ Bug fixes
 - `-show 1` crashed or gave a wrong pileup for reads with an indel before the first aligned base (e.g. 5S2D10M).
 - Crashes: `-doMajorMinor 6/7` with N bases, `-doMajorMinor 1/4/5` when no major/minor could be chosen, an unknown `-doMajorMinor`, `-doMajorMinor 7` without `-ref`, and `-doRad` with more than one sample or input other than BAM/pileup.
 
+realSFS
+- New: a population can be given as several saf files, as a comma separated list or a text file with one .saf.idx per line, e.g. one per chromosome, so `realSFS cat` is not needed, see [realSFS](RealSFS#several-saf-files-per-population).
+- New: `realSFS cat` joins the parts of a chromosome from several saf files (e.g. angsd run on parts of a chromosome with `-r`), and checks all files before merging.
+- Faster: the saf files are decompressed with the `-P` threads (loading chr1 with 40 samples, `-P 16`: 1m37s to 54s; `realSFS cat` of 25 saf files: 8m22s to 1m37s), and `fst index` and `saf2theta` compress their output with them.
+- Faster EM: the SFS index is computed with strides, and only the SFS values a site touches are normalized. Same results.
+- Changed result: with `-fold 1` and 2 or more populations, only the middle bin of the anti-diagonal had weight 2, so the folded 2d/3d SFS (and the fst from it) had too little mass there. Unfolded and 1d SFS are unchanged.
+- Bug fixes: `-nSites` stopped after the first chromosome when a block ended at the end of a chromosome; `-resample_chr` added an empty chromosome when there were fewer sites than expected; `-m 0` crashed for a large SFS; ctrl+c wrote an SFS from part of the sites. Now ctrl+c writes the SFS of the last whole EM iteration and exits with 1.
+- Bug fixes: `fst stats2` counted one site too many per window and handled the windows at the start and end of a region or chromosome wrongly; `fst print` had no Fst column name for 2 populations; `dadi` read outside the fasta at chromosome ends and handled fixed sites wrongly; `text2saf -isbanded 0` dropped the last value of each site.
+- Errors exit with code 1 instead of 0 or a crash: truncated or wrong files (e.g. a .saf.gz instead of a .saf.idx), bad saf bands, bad `-r` regions, unknown options and options without a value, and runs without sites.
+- The help texts are complete: `-P` (default 4, the help said `-cores 1`), `-sfs`, `-sites`, `-whichFst`, `-v`, and usage for `fst index/stats/stats2/print`, `saf2theta`, `dadi` and `winsfs`.
+
 ## 0.944 (2026-11-26)
 https://github.com/ANGSD/angsd/compare/0.943...0.944
 
